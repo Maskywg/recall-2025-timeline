@@ -144,11 +144,6 @@ a{{color:#1f5f8b;overflow-wrap:anywhere}}.foot{{margin-top:18px}}.foot ul{{margi
 <p>第一階段收的是「提議書」，新聞常泛稱連署書。本頁以罷免國民黨立委與高虹安案為主。</p></section>
 <ol>
 {items}</ol>
-<section class="foot"><h2>這些資料不能證明什麼</h2><ul>
-<li>不能證明民進黨中央在 2024 年 5 月就已完整策劃大罷免。</li>
-<li>不能證明賴清德在總統府與柯建銘商談大罷免策略，也不能證明總統授意。</li>
-<li>不能證明上述日期就是全台第一份提議書；更早的收件可能沒有被報導。</li>
-<li>本頁未完整整理針對民進黨立委的罷免行動起點。</li></ul></section>
 <section class="foot"><h2>整理方式</h2><p>依公開新聞報導與社群公開貼文改寫整理，標為「社群貼文」者未經媒體查證。社群部分僅搜尋少量關鍵字。查閱日期 2026 年 12 月 25 日。若有更早的收件紀錄，歡迎附原始來源指正。</p></section>
 </main></body></html>'''
 open("index.html","w",encoding="utf-8").write(page)
