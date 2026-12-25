@@ -5,6 +5,14 @@ from PIL import Image, ImageDraw, ImageFont
 CNA="中央社"
 # (日期, 類別, 標題, 事實, 佐證限度, [(媒體, 發布日, 標題, 網址)])
 EVENTS=[
+("2024/2/1","mile","新任立委就職",
+ "第 11 屆立法委員任期開始，當天報到並選出院長韓國瑜、副院長江啟臣。",
+ "依《公職人員選舉罷免法》，就職未滿一年不得罷免，因此這一屆立委最早自 2025 年 2 月起才能正式提出罷免。",
+ [(CNA,"2024/2/1","韓國瑜第二輪投票獲54票 當選立法院長","https://www.cna.com.tw/news/aipl/202402015004.aspx")]),
+("2024/5/28","mile","國會職權修法三讀",
+ "立法院下午三讀通過《立法院職權行使法》部分條文，晚間三讀通過《刑法》部分條文（藐視國會罪）。場外民團以「青鳥行動」號召抗議。",
+ "本頁只標示三讀日期，未整理其後的覆議與憲法法庭程序。",
+ [(CNA,"2024/5/28","立院職權修正案藍白人數優勢下三讀 場外青鳥行動多次集結抗議","https://www.cna.com.tw/news/aipl/202405280432.aspx")]),
 ("2024/5/28","voice","街頭的貼紙票選",
  "立法院審查國會職權修法當天，院外的青鳥行動現場擺出立委看板，讓民眾以貼紙票選「最想罷免的國民黨立委」與「最想開除黨籍的民眾黨立委」。",
  "這是意向票選，不是具法律效力的連署。報導未提供票數統計。",
@@ -81,7 +89,7 @@ EVENTS=[
  [(CNA,"2025/8/23","7藍委罷免案全否決 投票率近5成同意票皆未達門檻","https://www.cna.com.tw/news/aipl/202508230184.aspx")]),
 ]
 KIND={"voice":("意向表達","#8a6d3b"),"action":("組織行動","#5b6c8f"),"sign":("連署收件","#2f7a5f"),
-      "party":("政治表態","#8b4a6b"),"post":("社群貼文","#a05a2c"),"law":("法定程序","#44546a"),"vote":("投票結果","#777065")}
+      "party":("政治表態","#8b4a6b"),"post":("社群貼文","#a05a2c"),"mile":("重要日期","#a3352b"),"law":("法定程序","#44546a"),"vote":("投票結果","#777065")}
 TITLE="第一個簽名之前｜2025大罷免連署起點時間線"
 DESC="大罷免的連署從何時開始？逐項附上新聞來源，也標明每筆資料能證明到哪裡。"
 URL="https://maskywg.github.io/recall-2025-timeline/"
@@ -91,7 +99,7 @@ for d,k,t,fact,limit,src in EVENTS:
     assert src, t
     links="".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(h)}</a><span>{e(m)}・{p}</span></li>' for m,p,h,u in src)
     name,color=KIND[k]
-    items+=f'''<li class="ev" style="--c:{color}"><div class="meta"><time>{d}</time><b>{name}</b></div><h2>{e(t)}</h2><p>{e(fact)}</p><p class="limit"><strong>佐證限度</strong>{e(limit)}</p><ul class="src">{links}</ul></li>\n'''
+    items+=f'''<li class="ev {k}" style="--c:{color}"><div class="meta"><time>{d}</time><b>{name}</b></div><h2>{e(t)}</h2><p>{e(fact)}</p><p class="limit"><strong>{"說明" if k=="mile" else "佐證限度"}</strong>{e(limit)}</p><ul class="src">{links}</ul></li>\n'''
 page=f'''<!DOCTYPE html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{TITLE}</title><meta name="description" content="{DESC}">
@@ -109,6 +117,7 @@ h1{{font:700 clamp(32px,7vw,52px)/1.3 "Songti TC","Noto Serif TC",serif;margin:0
 ol{{list-style:none;margin:40px 0;padding:0 0 0 22px;border-left:2px solid var(--line)}}
 .ev{{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:22px}}
 .ev::before{{content:"";position:absolute;left:-30px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--c)}}
+.ev.mile{{border:2px solid var(--c);background:#fdf1ee}}
 .meta{{display:flex;gap:10px;align-items:center}}time{{font-weight:700;color:var(--c)}}
 .meta b{{font-size:13px;font-weight:600;color:#fff;background:var(--c);border-radius:99px;padding:0 10px}}
 .ev h2{{font-size:21px;margin:6px 0}}.ev p{{margin:6px 0}}
